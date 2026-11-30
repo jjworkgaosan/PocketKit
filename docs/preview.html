@@ -1,141 +1,149 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
   body {
-    font-family: "Noto Sans CJK SC", sans-serif;
-    background: #EDE8DE;
-    display: flex; justify-content: center; align-items: center;
-    gap: 48px; padding: 30px; color: #1B232B;
+    background:#e8eaed;
+    font-family:"Noto Sans CJK SC","WenQuanYi Micro Hei","PingFang SC",Roboto,sans-serif;
+    display:flex; gap:40px; justify-content:center; align-items:flex-start;
+    padding:32px 20px; color:#1f1f1f;
   }
-  .mono { font-family: "DejaVu Sans Mono", monospace; }
   .phone {
-    width: 310px; height: 648px; background: #1B232B;
-    border-radius: 38px; padding: 9px;
-    box-shadow: 0 24px 55px rgba(27,35,43,.3);
+    width:340px; height:720px; background:#fff; border-radius:28px;
+    box-shadow:0 12px 40px rgba(0,0,0,.18); overflow:hidden; display:flex; flex-direction:column;
+    border:8px solid #202124;
   }
-  .screen {
-    width: 100%; height: 100%; background: #F4F1EA;
-    border-radius: 30px; overflow: hidden; display: flex; flex-direction: column;
+  .statusbar {
+    height:28px; display:flex; align-items:center; justify-content:space-between;
+    padding:0 20px; font-size:12px; color:#1f1f1f; background:#f7f9ff; font-weight:600;
   }
-  .status { display:flex; justify-content:space-between; font-size:10px; color:#79838E; padding: 14px 18px 6px; }
-  .scroll { flex: 1; overflow: hidden; padding: 0 14px; }
-  .brand { padding: 8px 4px 12px; }
-  .brand h1 { font-size: 27px; font-weight: 900; letter-spacing: -1px; line-height: 1; }
-  .brand .meta { font-size: 8px; color: #79838E; margin-top: 5px; letter-spacing: .6px; }
-  .offline {
-    margin-top: 12px; background: #1B232B; border-radius: 5px;
-    padding: 9px 11px; display: flex; align-items: center; gap: 8px;
-    color: #F3EDE2; font-size: 8px; letter-spacing: .5px;
+  .dots { letter-spacing:2px; color:#5f6368; }
+  .appbar {
+    height:60px; display:flex; align-items:center; padding:0 20px;
+    background:#f7f9ff; font-size:21px; font-weight:500; color:#1f1f1f;
   }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: #E4572E; }
-  .search { border:1px solid #DFD9CC; background:#fff; border-radius:6px; padding:9px 11px; font-size:10px; color:#9AA1A9; margin: 10px 0; }
-  .chips { display:flex; gap:5px; margin-bottom: 12px; }
-  .chip { font-size:9px; padding:5px 9px; border-radius:12px; border:1px solid #DFD9CC; color:#616B76; background:#fff; }
-  .chip.on { background:#1B232B; color:#fff; border-color:#1B232B; }
-  .sec { display:flex; align-items:center; gap:7px; margin: 14px 2px 8px; }
-  .bar { width:3px; height:13px; background:#E4572E; }
-  .sec b { font-size:11px; }
-  .sec span { font-size:8px; color:#79838E; }
-  .recent { display:flex; gap:6px; }
-  .recent span { font-size:9px; padding:5px 9px; background:#EAE5DA; border-radius:12px; color:#4A535D; }
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
-  .tile { border:1px solid #DFD9CC; background:#fff; border-radius:7px; padding:9px 7px; height:74px; position:relative; }
-  .ic { width:24px; height:24px; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; }
-  .tile p { font-size:10px; font-weight:700; margin-top:8px; white-space:nowrap; overflow:hidden; }
-  .tile em { font-size:7px; font-style:normal; color:#E4572E; letter-spacing:.5px; }
-  .star { position:absolute; top:7px; right:7px; font-size:9px; color:#E4572E; }
-  .nav { height:56px; border-top:1px solid #DFD9CC; background:#fff; display:flex; }
-  .nav div { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:8px; color:#79838E; }
-  .nav div.on { color:#E4572E; }
-  .nav i { font-style:normal; font-size:15px; }
-  /* detail */
-  .top { display:flex; align-items:center; gap:10px; padding: 8px 4px 12px; }
-  .back { font-size:20px; color:#E4572E; }
-  .top h2 { font-size:17px; }
-  .top .m { font-size:8px; color:#79838E; letter-spacing:.6px; }
-  .card { border:1px solid #DFD9CC; background:#fff; border-radius:7px; padding:13px; margin-bottom:12px; }
-  .card h4 { font-size:8px; color:#E4572E; letter-spacing:1px; margin-bottom:10px; }
-  .big { font-size:42px; font-weight:800; letter-spacing:-2px; }
-  .track { height:5px; background:#E9E4D9; border-radius:3px; margin:10px 0 16px; }
-  .fill { height:100%; width:52%; background:#E4572E; border-radius:3px; }
-  .btns { display:flex; gap:7px; }
-  .btn { flex:1; text-align:center; padding:10px; background:#1B232B; color:#fff; border-radius:6px; font-size:10px; }
-  .btn2 { flex:1; text-align:center; padding:10px; border:1px solid #DFD9CC; border-radius:6px; font-size:10px; }
-  .row { display:flex; justify-content:space-between; font-size:10px; padding:6px 0; border-bottom:1px solid #EFEAE0; }
-  .row span:last-child { font-weight:700; }
-  .note { font-size:9px; color:#79838E; line-height:1.7; }
+  .appbar .spacer { flex:1; }
+  .icon-btn { width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:50%; }
+  .icon-btn svg { width:22px; height:22px; fill:#444746; }
+  .content { flex:1; background:#f7f9ff; padding:0 0 8px 0; overflow:hidden; }
+  .search {
+    margin:4px 16px 12px; height:48px; border:1px solid #c4c7c5; border-radius:24px;
+    display:flex; align-items:center; padding:0 16px; gap:12px; background:#fff;
+  }
+  .search svg { width:20px; height:20px; fill:#5f6368; }
+  .search span { color:#5f6368; font-size:15px; }
+  .chips { display:flex; gap:8px; padding:0 16px 12px; }
+  .chip { height:32px; padding:0 14px; border-radius:16px; border:1px solid #c4c7c5;
+    display:flex; align-items:center; font-size:13px; color:#444746; white-space:nowrap; }
+  .chip.sel { background:#d3e3fd; border-color:#d3e3fd; color:#041e49; }
+  .section { color:#415f91; font-size:13px; font-weight:600; padding:14px 16px 6px; }
+  .row { display:flex; align-items:center; padding:10px 16px; gap:14px; }
+  .row .ic { width:40px; height:40px; border-radius:20px; background:#e8def8;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .row .ic svg { width:24px; height:24px; fill:#6750a4; }
+  .row .txt { flex:1; }
+  .row .t1 { font-size:15px; color:#1f1f1f; }
+  .row .t2 { font-size:12px; color:#5f6368; margin-top:2px; }
+  .row .star svg { width:20px; height:20px; fill:#5f6368; }
+  .divider { height:1px; background:#e0e3e7; margin-left:70px; }
+  .navbar { height:66px; background:#f7f9ff; border-top:1px solid #e0e3e7;
+    display:flex; align-items:center; justify-content:space-around; }
+  .navitem { display:flex; flex-direction:column; align-items:center; gap:2px; color:#5f6368; font-size:11px; }
+  .navitem.sel { color:#415f91; }
+  .navitem .pill { width:56px; height:28px; border-radius:14px; display:flex; align-items:center; justify-content:center; }
+  .navitem.sel .pill { background:#d3e3fd; }
+  .navitem svg { width:22px; height:22px; fill:currentColor; }
+  .back { width:40px;height:40px;display:flex;align-items:center;justify-content:center; }
+  .back svg { width:22px;height:22px;fill:#444746; }
+  .detail-appbar { height:60px; display:flex; align-items:center; padding:0 8px; background:#f7f9ff; font-size:20px; gap:4px; color:#1f1f1f; }
+  .card { background:#fff; border-radius:16px; margin:8px 16px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .big { font-size:44px; font-weight:400; color:#1f1f1f; }
+  .unit { font-size:18px; color:#5f6368; }
+  .btnrow { display:flex; gap:10px; margin-top:20px; }
+  .btn { flex:1; height:44px; border-radius:22px; background:#415f91; color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:14px; }
+  .btn.out { background:transparent; color:#415f91; border:1px solid #c4c7c5; }
+  .lbl { font-size:13px; color:#415f91; font-weight:600; margin-bottom:8px; }
+  .info { font-size:13px; color:#444746; line-height:1.6; }
+  .kv { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #e0e3e7; font-size:14px; }
+  .kv:last-child { border:none; }
+  .kv .k { color:#444746; }
+  .kv .v { color:#1f1f1f; }
 </style>
 </head>
 <body>
-  <div class="phone">
-    <div class="screen">
-      <div class="status"><span>9:41</span><span>●●● 100%</span></div>
-      <div class="scroll">
-        <div class="brand">
-          <h1>POCKETKIT</h1>
-          <div class="meta mono">FIELD TOOLKIT / 70 UTILITIES / v1.0</div>
-          <div class="offline mono"><span class="dot"></span>OFFLINE ONLY · 0 NETWORK PERMISSIONS</div>
-        </div>
-        <div class="search">⌕  搜索 70 个工具…</div>
-        <div class="chips"><span class="chip on">全部</span><span class="chip">测量</span><span class="chip">效率</span><span class="chip">文本</span><span class="chip">设备</span></div>
 
-        <div class="sec"><span class="bar"></span><b>最近使用</b><span>04</span></div>
-        <div class="recent"><span>水平仪</span><span>哈希计算</span><span>分贝计</span><span>时间戳</span></div>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="dots">●●● 100%</span></div>
+  <div class="appbar">PocketKit<div class="spacer"></div>
+    <div class="icon-btn"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
+  </div>
+  <div class="content">
+    <div class="search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span>搜索工具</span></div>
+    <div class="chips">
+      <div class="chip sel">全部</div><div class="chip">测量</div><div class="chip">日常</div><div class="chip">文本与数据</div><div class="chip">文件与图片</div>
+    </div>
+    <div class="section">最近使用</div>
+    <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div><div class="txt"><div class="t1">指南针</div><div class="t2">磁力计 · 方位角</div></div><div class="star"><svg viewBox="0 0 24 24"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div></div>
+    <div class="divider"></div>
+    <div class="section">测量 · 16</div>
+    <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 2 22h20L12 2zm0 4.5L18.5 19h-13L12 6.5z"/></svg></div><div class="txt"><div class="t1">水平仪</div><div class="t2">加速度计 · 倾斜校准</div></div><div class="star"><svg viewBox="0 0 24 24"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div></div>
+    <div class="divider"></div>
+    <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 5V5L7 10H3zm12.5 2a4.5 4.5 0 0 0-2.5-4.03v8.05a4.5 4.5 0 0 0 2.5-4.02z"/></svg></div><div class="txt"><div class="t1">分贝计</div><div class="t2">麦克风声级估算</div></div><div class="star"><svg viewBox="0 0 24 24"><path d="m22 9.24-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div></div>
+    <div class="divider"></div>
+    <div class="section">文件与图片 · 13</div>
+    <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></div><div class="txt"><div class="t1">文件浏览</div><div class="t2">浏览本机文件与目录</div></div><div class="star"><svg viewBox="0 0 24 24"><path d="m22 9.24-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div></div>
+    <div class="divider"></div>
+    <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm0-4H5V5h2v5zm10 8h-2v2h5v-5h-3v3zM15 5h2v5h-2V5zm-4 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></div><div class="txt"><div class="t1">图片压缩</div><div class="t2">选图压缩并保存</div></div><div class="star"><svg viewBox="0 0 24 24"><path d="m22 9.24-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div></div>
+    <div class="divider"></div>
+  </div>
+  <div class="navbar">
+    <div class="navitem sel"><div class="pill"><svg viewBox="0 0 24 24"><path d="M22 9V7l-10-5-10 5v2l10 5 10-5zm0 6-10 5-10-5v2l10 5 10-5v-2z"/></svg></div>工具箱</div>
+    <div class="navitem"><div class="pill"><svg viewBox="0 0 24 24"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>收藏</div>
+    <div class="navitem"><div class="pill"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.9 3.9L9 12H6a7 7 0 1 1 7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.95 8.95 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"/></svg></div>最近</div>
+    <div class="navitem"><div class="pill"><svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.6 7.6 0 0 0 .06-.94 7.6 7.6 0 0 0-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94L14.4 2.81a.5.5 0 0 0-.5-.41h-3.84a.5.5 0 0 0-.5.41L9.23 5.36a7.1 7.1 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.7 8.88a.5.5 0 0 0 .12.64l2.03 1.58a7.6 7.6 0 0 0-.06.94 7.6 7.6 0 0 0 .06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96a7.1 7.1 0 0 0 1.62.94l.33 2.55a.5.5 0 0 0 .5.41h3.84a.5.5 0 0 0 .5-.41l.33-2.55a7.1 7.1 0 0 0 1.62-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></div>设置</div>
+  </div>
+</div>
 
-        <div class="sec"><span class="bar"></span><b>测量与感应</b><span>16</span></div>
-        <div class="grid">
-          <div class="tile"><div class="ic" style="background:#FBE4D8;color:#E4572E">水</div><p>水平仪</p><span class="star">★</span></div>
-          <div class="tile"><div class="ic" style="background:#FBE4D8;color:#E4572E">南</div><p>指南针</p></div>
-          <div class="tile"><div class="ic" style="background:#FBE4D8;color:#E4572E">尺</div><p>屏幕尺子</p></div>
-          <div class="tile"><div class="ic" style="background:#FBE4D8;color:#E4572E">声</div><p>分贝计</p><em>NEW</em></div>
-          <div class="tile"><div class="ic" style="background:#FBE4D8;color:#E4572E">压</div><p>气压计</p><em>NEW</em></div>
-          <div class="tile"><div class="ic" style="background:#FBE4D8;color:#E4572E">步</div><p>计步器</p><em>NEW</em></div>
-        </div>
-
-        <div class="sec"><span class="bar"></span><b>日常效率</b><span>22</span></div>
-        <div class="grid">
-          <div class="tile"><div class="ic" style="background:#DCEDEA;color:#1F6F69">码</div><p>二维码</p></div>
-          <div class="tile"><div class="ic" style="background:#DCEDEA;color:#1F6F69">算</div><p>计算器</p></div>
-          <div class="tile"><div class="ic" style="background:#DCEDEA;color:#1F6F69">签</div><p>抽签</p><em>NEW</em></div>
-          <div class="tile"><div class="ic" style="background:#DCEDEA;color:#1F6F69">期</div><p>房贷计算</p><em>NEW</em></div>
-          <div class="tile"><div class="ic" style="background:#DCEDEA;color:#1F6F69">时</div><p>时间戳</p><em>NEW</em></div>
-          <div class="tile"><div class="ic" style="background:#DCEDEA;color:#1F6F69">噪</div><p>白噪音</p><em>NEW</em></div>
-        </div>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="dots">●●● 100%</span></div>
+  <div class="detail-appbar">
+    <div class="back"><svg viewBox="0 0 24 24"><path d="m20 11-8-8-1.41 1.41L15.17 11H4v2h11.17l-4.58 4.59L12 19l8-8z"/></svg></div>
+    分贝计
+  </div>
+  <div class="content">
+    <div class="card">
+      <div class="lbl">实时声级估算</div>
+      <div><span class="big">62</span> <span class="unit">dB</span></div>
+      <div style="height:6px;background:#e0e3e7;border-radius:3px;margin-top:14px;">
+        <div style="width:62%;height:6px;background:#415f91;border-radius:3px;"></div>
       </div>
-      <div class="nav">
-        <div class="on"><i>▦</i>工具箱</div><div><i>★</i>收藏</div><div><i>◷</i>最近</div><div><i>⚙</i>设置</div>
+      <div class="btnrow">
+        <div class="btn">停止</div>
+        <div class="btn out">归零</div>
       </div>
     </div>
-  </div>
-
-  <div class="phone">
-    <div class="screen">
-      <div class="status"><span>9:41</span><span>●●● 100%</span></div>
-      <div class="scroll">
-        <div class="top"><span class="back">‹</span><div><h2>分贝计</h2><div class="m mono">SOUND LEVEL · MICROPHONE</div></div></div>
-        <div class="card">
-          <h4>实时声级估算</h4>
-          <div class="big mono">62<span style="font-size:16px"> dB</span></div>
-          <div class="track"><div class="fill"></div></div>
-          <div class="btns"><div class="btn">停止</div><div class="btn2">归零</div></div>
-        </div>
-        <div class="card">
-          <h4>说明</h4>
-          <div class="note">该数值基于麦克风采样幅度的对数换算，仅作相对参考，不是专业声级计校准结果。音频数据不会保存或上传。</div>
-        </div>
-        <div class="card">
-          <h4>同类工具</h4>
-          <div class="row"><span>加速度计</span><span>三轴实时读数</span></div>
-          <div class="row"><span>磁力计</span><span>三轴磁场强度</span></div>
-          <div class="row"><span>光照计</span><span>环境照度 lux</span></div>
-          <div class="row"><span>振动测试</span><span>自定义节奏</span></div>
-        </div>
-      </div>
-      <div class="nav"><div><i>▦</i>工具箱</div><div><i>★</i>收藏</div><div><i>◷</i>最近</div><div><i>⚙</i>设置</div></div>
+    <div class="card">
+      <div class="lbl">说明</div>
+      <div class="info">该数值基于麦克风采样幅度的对数换算，仅作相对参考，不是专业声级计校准结果。音频数据不会保存或上传。</div>
+    </div>
+    <div class="card">
+      <div class="lbl">同类工具</div>
+      <div class="kv"><span class="k">加速度计</span><span class="v">三轴实时读数</span></div>
+      <div class="kv"><span class="k">气压计</span><span class="v">环境气压 hPa</span></div>
+      <div class="kv"><span class="k">光照计</span><span class="v">环境照度 lux</span></div>
+      <div class="kv"><span class="k">环境温度</span><span class="v">传感器温度读数</span></div>
     </div>
   </div>
+  <div class="navbar">
+    <div class="navitem"><div class="pill"><svg viewBox="0 0 24 24"><path d="M22 9V7l-10-5-10 5v2l10 5 10-5zm0 6-10 5-10-5v2l10 5 10-5v-2z"/></svg></div>工具箱</div>
+    <div class="navitem"><div class="pill"><svg viewBox="0 0 24 24"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>收藏</div>
+    <div class="navitem"><div class="pill"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.9 3.9L9 12H6a7 7 0 1 1 7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.95 8.95 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"/></svg></div>最近</div>
+    <div class="navitem"><div class="pill"><svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.6 7.6 0 0 0 .06-.94 7.6 7.6 0 0 0-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94L14.4 2.81a.5.5 0 0 0-.5-.41h-3.84a.5.5 0 0 0-.5.41L9.23 5.36a7.1 7.1 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.7 8.88a.5.5 0 0 0 .12.64l2.03 1.58a7.6 7.6 0 0 0-.06.94 7.6 7.6 0 0 0 .06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96a7.1 7.1 0 0 0 1.62.94l.33 2.55a.5.5 0 0 0 .5.41h3.84a.5.5 0 0 0 .5-.41l.33-2.55a7.1 7.1 0 0 0 1.62-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></div>设置</div>
+  </div>
+</div>
+
 </body>
 </html>

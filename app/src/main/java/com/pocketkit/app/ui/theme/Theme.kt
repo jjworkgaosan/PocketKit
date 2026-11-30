@@ -1,59 +1,33 @@
 package com.pocketkit.app.ui.theme
 
+import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 
-private val LightColors = lightColorScheme(
-    primary = Brand,
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFFFBE4D8),
-    onPrimaryContainer = Color(0xFF8C2F12),
-    secondary = Teal,
-    onSecondary = Color.White,
-    secondaryContainer = Color(0xFFDCEDEA),
-    onSecondaryContainer = Color(0xFF11433F),
-    tertiary = Navy,
-    background = Paper,
-    onBackground = Ink,
-    surface = SurfaceLight,
-    onSurface = Ink,
-    surfaceVariant = Color(0xFFEDE9E0),
-    onSurfaceVariant = Muted,
-    outline = Line,
-    error = Color(0xFFB3261E)
-)
-
-private val DarkColors = darkColorScheme(
-    primary = BrandDark,
-    onPrimary = Color(0xFF2A1208),
-    primaryContainer = Color(0xFF5C2A18),
-    onPrimaryContainer = Color(0xFFFFDCCB),
-    secondary = Color(0xFF6BC2B8),
-    onSecondary = Color(0xFF0B2E2B),
-    secondaryContainer = Color(0xFF1D4A46),
-    onSecondaryContainer = Color(0xFFC6E8E3),
-    tertiary = Color(0xFF9DBBD0),
-    background = NightBackground,
-    onBackground = Color(0xFFE6EBF0),
-    surface = NightSurface,
-    onSurface = Color(0xFFE6EBF0),
-    surfaceVariant = Color(0xFF232C35),
-    onSurfaceVariant = Color(0xFF9AA7B4),
-    outline = NightLine,
-    error = Color(0xFFFFB4AB)
-)
+private val LightColors = lightColorScheme()
+private val DarkColors = darkColorScheme()
 
 @Composable
 fun PocketKitTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
+    val context = LocalContext.current
+    val colorScheme = when {
+        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        darkTheme -> DarkColors
+        else -> LightColors
+    }
     MaterialTheme(
-        colorScheme = if (darkTheme) DarkColors else LightColors,
+        colorScheme = colorScheme,
         typography = Typography,
         content = content
     )
