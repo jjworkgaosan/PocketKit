@@ -10,6 +10,12 @@
 
 [简体中文](README.md) · [Contributing](CONTRIBUTING.md)
 
+### 📥 Download
+
+[![Download APK v1.1.0](https://img.shields.io/badge/⬇_Download_APK-v1.1.0_·_17MB-e65100.svg?style=for-the-badge)](https://raw.githubusercontent.com/jjworkgaosan/PocketKit/main/downloads/PocketKit-v1.1.0.apk)
+
+[Release page](https://github.com/jjworkgaosan/PocketKit/releases/tag/v1.1.0) · Or grab it directly from the `downloads/` folder. Allow "install unknown apps" on first install.
+
 <div align="center">
   <img src="docs/preview.png" alt="PocketKit preview" width="740">
   <p><sub>UI preview (design mockup)</sub></p>
