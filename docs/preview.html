@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans CJK SC", sans-serif;
+    background: #EDE8DE;
+    display: flex; justify-content: center; align-items: center;
+    gap: 48px; padding: 30px; color: #1B232B;
+  }
+  .mono { font-family: "DejaVu Sans Mono", monospace; }
+  .phone {
+    width: 310px; height: 648px; background: #1B232B;
+    border-radius: 38px; padding: 9px;
+    box-shadow: 0 24px 55px rgba(27,35,43,.3);
+  }
+  .screen {
+    width: 100%; height: 100%; background: #F4F1EA;
+    border-radius: 30px; overflow: hidden; display: flex; flex-direction: column;
+  }
+  .status { display:flex; justify-content:space-between; font-size:10px; color:#79838E; padding: 14px 18px 6px; }
+  .scroll { flex: 1; overflow: hidden; padding: 0 14px; }
+  .brand { padding: 8px 4px 12px; }
+  .brand h1 { font-size: 27px; font-weight: 900; letter-spacing: -1px; line-height: 1; }
+  .brand .meta { font-size: 8px; color: #79838E; margin-top: 5px; letter-spacing: .6px; }
+  .offline {
+    margin-top: 12px; background: #1B232B; border-radius: 5px;
+    padding: 9px 11px; display: flex; align-items: center; gap: 8px;
+    color: #F3EDE2; font-size: 8px; letter-spacing: .5px;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #E4572E; }
+  .search { border:1px solid #DFD9CC; background:#fff; border-radius:6px; padding:9px 11px; font-size:10px; color:#9AA1A9; margin: 10px 0; }
+  .chips { display:flex; gap:5px; margin-bottom: 12px; }
+  .chip { font-size:9px; padding:5px 9px; border-radius:12px; border:1px solid #DFD9CC; color:#616B76; background:#fff; }
+  .chip.on { background:#1B232B; color:#fff; border-color:#1B232B; }
+  .sec { display:flex; align-items:center; gap:7px; margin: 14px 2px 8px; }
+  .bar { width:3px; height:13px; background:#E4572E; }
+  .sec b { font-size:11px; }
+  .sec span { font-size:8px; color:#79838E; }
+  .recent { display:flex; gap:6px; }
+  .recent span { font-size:9px; padding:5px 9px; background:#EAE5DA; border-radius:12px; color:#4A535D; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+  .tile { border:1px solid #DFD9CC; background:#fff; border-radius:7px; padding:9px 7px; height:74px; position:relative; }
+  .ic { width:24px; height:24px; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; }
+  .tile p { font-size:10px; font-weight:700; margin-top:8px; white-space:nowrap; overflow:hidden; }
+  .tile em { font-size:7px; font-style:normal; color:#E4572E; letter-spacing:.5px; }
+  .star { position:absolute; top:7px; right:7px; font-size:9px; color:#E4572E; }
+  .nav { height:56px; border-top:1px solid #DFD9CC; background:#fff; display:flex; }
+  .nav div { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:8px; color:#79838E; }
+  .nav div.on { color:#E4572E; }
+  .nav i { font-style:normal; font-size:15px; }
+  /* detail */
+  .top { display:flex; align-items:center; gap:10px; padding: 8px 4px 12px; }
+  .back { font-size:20px; color:#E4572E; }
+  .top h2 { font-size:17px; }
+  .top .m { font-size:8px; color:#79838E; letter-spacing:.6px; }
+  .card { border:1px solid #DFD9CC; background:#fff; border-radius:7px; padding:13px; margin-bottom:12px; }
+  .card h4 { font-size:8px; color:#E4572E; letter-spacing:1px; margin-bottom:10px; }
+  .big { font-size:42px; font-weight:800; letter-spacing:-2px; }
+  .track { height:5px; background:#E9E4D9; border-radius:3px; margin:10px 0 16px; }
+  .fill { height:100%; width:52%; background:#E4572E; border-radius:3px; }
+  .btns { display:flex; gap:7px; }
+  .btn { flex:1; text-align:center; padding:10px; background:#1B232B; color:#fff; border-radius:6px; font-size:10px; }
+  .btn2 { flex:1; text-align:center; padding:10px; border:1px solid #DFD9CC; border-radius:6px; font-size:10px; }
+  .row { display:flex; justify-content:space-between; font-size:10px; padding:6px 0; border-bottom:1px solid #EFEAE0; }
+  .row span:last-child { font-weight:700; }
+  .note { font-size:9px; color:#79838E; line-height:1.7; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="scroll">
+        <div class="brand">
+          <h1>POCKETKIT</h1>
+          <div class="meta mono">FIELD TOOLKIT / 70 UTILITIES / v1.0</div>
+          <div class="offline mono"><span class="dot"></span>OFFLINE ONLY · 0 NETWORK PERMISSIONS</div>
+        </div>
+        <div class="search">⌕  搜索 70 个工具…</div>
+        <div class="chips"><span class="chip on">全部</span><span class="chip">测量</span><span class="chip">效率</span><span class="chip">文本</span><span class="chip">设备</span></div>
+
+        <div class="sec"><span class="bar"></span><b>最近使用</b><span>04</span></div>
+        <div class="recent"><span>水平仪</span><span>哈希计算</span><span>分贝计</span><span>时间戳</span></div>
+
+        <div class="sec"><span class="bar"></span><b>测量与感应</b><span>16</span></div>
+        <div class="grid">
+          <div class="tile"><div class="ic" style="background:#FBE4D8;color:#E4572E">水</div><p>水平仪</p><span class="star">★</span></div>
+          <div class="tile"><div class="ic" style="background:#FBE4D8;color:#E4572E">南</div><p>指南针</p></div>
+          <div class="tile"><div class="ic" style="background:#FBE4D8;color:#E4572E">尺</div><p>屏幕尺子</p></div>
+          <div class="tile"><div class="ic" style="background:#FBE4D8;color:#E4572E">声</div><p>分贝计</p><em>NEW</em></div>
+          <div class="tile"><div class="ic" style="background:#FBE4D8;color:#E4572E">压</div><p>气压计</p><em>NEW</em></div>
+          <div class="tile"><div class="ic" style="background:#FBE4D8;color:#E4572E">步</div><p>计步器</p><em>NEW</em></div>
+        </div>
+
+        <div class="sec"><span class="bar"></span><b>日常效率</b><span>22</span></div>
+        <div class="grid">
+          <div class="tile"><div class="ic" style="background:#DCEDEA;color:#1F6F69">码</div><p>二维码</p></div>
+          <div class="tile"><div class="ic" style="background:#DCEDEA;color:#1F6F69">算</div><p>计算器</p></div>
+          <div class="tile"><div class="ic" style="background:#DCEDEA;color:#1F6F69">签</div><p>抽签</p><em>NEW</em></div>
+          <div class="tile"><div class="ic" style="background:#DCEDEA;color:#1F6F69">期</div><p>房贷计算</p><em>NEW</em></div>
+          <div class="tile"><div class="ic" style="background:#DCEDEA;color:#1F6F69">时</div><p>时间戳</p><em>NEW</em></div>
+          <div class="tile"><div class="ic" style="background:#DCEDEA;color:#1F6F69">噪</div><p>白噪音</p><em>NEW</em></div>
+        </div>
+      </div>
+      <div class="nav">
+        <div class="on"><i>▦</i>工具箱</div><div><i>★</i>收藏</div><div><i>◷</i>最近</div><div><i>⚙</i>设置</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="scroll">
+        <div class="top"><span class="back">‹</span><div><h2>分贝计</h2><div class="m mono">SOUND LEVEL · MICROPHONE</div></div></div>
+        <div class="card">
+          <h4>实时声级估算</h4>
+          <div class="big mono">62<span style="font-size:16px"> dB</span></div>
+          <div class="track"><div class="fill"></div></div>
+          <div class="btns"><div class="btn">停止</div><div class="btn2">归零</div></div>
+        </div>
+        <div class="card">
+          <h4>说明</h4>
+          <div class="note">该数值基于麦克风采样幅度的对数换算，仅作相对参考，不是专业声级计校准结果。音频数据不会保存或上传。</div>
+        </div>
+        <div class="card">
+          <h4>同类工具</h4>
+          <div class="row"><span>加速度计</span><span>三轴实时读数</span></div>
+          <div class="row"><span>磁力计</span><span>三轴磁场强度</span></div>
+          <div class="row"><span>光照计</span><span>环境照度 lux</span></div>
+          <div class="row"><span>振动测试</span><span>自定义节奏</span></div>
+        </div>
+      </div>
+      <div class="nav"><div><i>▦</i>工具箱</div><div><i>★</i>收藏</div><div><i>◷</i>最近</div><div><i>⚙</i>设置</div></div>
+    </div>
+  </div>
+</body>
+</html>

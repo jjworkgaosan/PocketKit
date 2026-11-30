@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Simplified toolbox / kit glyph -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,40h40a6,6 0 0 1 6,6v28a6,6 0 0 1 -6,6h-40a6,6 0 0 1 -6,-6v-28a6,6 0 0 1 6,-6zM50,34h8v10h-8z" />
+    <path
+        android:fillColor="#415F91"
+        android:pathData="M43,59h22v5h-22z" />
+</vector>
