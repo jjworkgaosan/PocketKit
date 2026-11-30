@@ -13,6 +13,12 @@
 
 [English](README_EN.md) · [贡献指南](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
 
+### 📥 下载安装包
+
+[![下载 APK v1.1.0](https://img.shields.io/badge/⬇_下载APK-v1.1.0_·_17MB-e65100.svg?style=for-the-badge)](https://raw.githubusercontent.com/jjworkgaosan/PocketKit/main/downloads/PocketKit-v1.1.0.apk)
+
+[<img src="https://img.shields.io/github/downloads/jjworkgaosan/PocketKit/total?label=下载量&color=orange" alt="downloads">](https://github.com/jjworkgaosan/PocketKit/releases) · [Release 页面](https://github.com/jjworkgaosan/PocketKit/releases/tag/v1.1.0) · 也可直接到仓库 `downloads/` 目录下载。首次安装请允许「安装未知来源应用」。
+
 <div align="center">
   <img src="docs/preview.png" alt="PocketKit 界面预览" width="740">
   <p><sub>界面预览（设计示意，实际 UI 以应用为准）</sub></p>
